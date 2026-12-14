@@ -1,0 +1,18 @@
+packages:
+    github.com/lizak5002-dev/posts-service/internal/services/postsService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            outpkg: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            PostStorage:
+            
+    github.com/lizak5002-dev/posts-service/internal/producer:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            outpkg: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            CommentProducer:

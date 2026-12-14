@@ -1,0 +1,66 @@
+syntax = "proto3";
+package posts.service.v1;
+option go_package = "github.com/lizak5002-dev/posts-service/internal/pb/posts_api";
+import "models/posts_model.proto";
+import "google/api/annotations.proto";
+
+service PostsService {
+   rpc GetPostInfoByIDs (GetPostInfoByIDsRequest) returns (GetPostInfoByIDsResponse) {
+        option (google.api.http) = {
+            post: "/PostInfo/get-by-ids"
+            body: "*"
+        };
+    }
+
+    rpc UpsertPostInfos (GetPostInfoUpsertRequest) returns (GetPostInfoUpsertResponse) {
+        option (google.api.http) = {
+            post: "/PostInfo/upsert"
+            body: "*"
+        };
+    }
+
+    rpc GetCommentInfoByIDs (GetCommentInfoByIDsRequest) returns (GetCommentInfoByIDsResponse) {
+        option (google.api.http) = {
+            post: "/CommentInfo/get-by-ids"
+            body: "*"
+        };
+    }
+
+    rpc UpsertCommentInfos (GetCommentInfoUpsertRequest) returns (GetCommentInfoUpsertResponse) {
+        option (google.api.http) = {
+            post: "/CommentInfo/upsert"
+            body: "*"
+        };
+    }
+ }
+
+message GetPostInfoByIDsRequest {
+    repeated uint64 ids = 1;
+}
+
+message GetPostInfoByIDsResponse {
+    repeated posts.models.v1.PostsInfoModel postInfos = 1;
+}
+
+message GetPostInfoUpsertRequest {
+    repeated posts.models.v1.PostsUpsertModel posts = 1;
+}
+
+message GetPostInfoUpsertResponse {
+}
+
+
+message GetCommentInfoByIDsRequest {
+    repeated uint64 ids = 1;
+}
+
+message GetCommentInfoByIDsResponse {
+    repeated posts.models.v1.CommentsInfoModel commentInfos = 1;
+}
+
+message GetCommentInfoUpsertRequest {
+    repeated posts.models.v1.CommentsUpsertModel comments = 1;
+}
+
+message GetCommentInfoUpsertResponse {
+}

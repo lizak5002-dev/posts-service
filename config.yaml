@@ -1,0 +1,23 @@
+database:
+  host: "localhost"
+  port: 5433
+  username: "admin"
+  password: "admin"
+  name: "notes"
+  ssl_mode: "disable"
+
+kafka:
+  host: "localhost"
+  port: 9092
+  comment_created_topic_name: "comment.created"
+  comment_created_partition_key: "post_id"
+
+PostServiceSettings:
+  minTitleLen: 1
+  maxTitleLen: 200
+  minCommentLen: 1
+  maxCommentLen: 2000
+
+NotificationServiceSettings:
+  httpAddr: "localhost:8082"   
+  maxMessageLen: 500       

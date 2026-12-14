@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package  posts.models.v1;
+option go_package = "github.com/lizak5002-dev/posts-service/internal/pb/models";
+
+message PostsInfoModel {
+  uint64 id         = 1;
+  string title      = 2;
+  string content    = 3;
+  uint64 author_id  = 4;
+  string created_at = 5;
+}
+
+message CommentsInfoModel {
+  uint64 id         = 1;
+  uint64 post_id    = 2;
+  uint64 author_id  = 3;
+  string content    = 4;
+  string created_at = 5;
+}
+
+message PostsUpsertModel {
+  string title     = 1;
+  string content   = 2;
+  uint64 author_id = 3;
+}
+
+message CommentsUpsertModel {
+  uint64 post_id   = 1;
+  uint64 author_id = 2;
+  string content   = 3;
+}
