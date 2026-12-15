@@ -3,7 +3,6 @@ package producer
 import (
 	"context"
 	"encoding/json"
-	"strconv"
 
 	"github.com/segmentio/kafka-go"
 )
@@ -36,7 +35,6 @@ func (p *CommentCreatedProducer) Publish(ctx context.Context, event CommentCreat
 		return err
 	}
 	return p.writer.WriteMessages(ctx, kafka.Message{
-		Key:   []byte(strconv.FormatUint(event.PostID, 10)), // ключ = post_id
 		Value: data,
 	})
 }

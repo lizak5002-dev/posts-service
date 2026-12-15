@@ -45,25 +45,19 @@ func (storage *PGstorage) UpsertCommentInfo(ctx context.Context, commentInfos []
 	if err != nil {
 		return errors.Wrap(err, "generate query error")
 	}
-	_, err = storage.db.Exec(ctx, queryText, args...)
+	err = storage.db.QueryRow(ctx, queryText, args...).Scan(&commentInfos[0].ID, &commentInfos[0].CreatedAt)
 	if err != nil {
-		err = errors.Wrap(err, "exec query")
+		return errors.Wrap(err, "exec query")
 	}
-	return err
+	return nil
 }
 
 func (storage *PGstorage) UpsertCommentQuery(commentInfos []*models.CommentInfo) squirrel.Sqlizer {
-	infos := lo.Map(commentInfos, func(info *models.CommentInfo, _ int) *CommentInfo {
-		return &CommentInfo{
-			PostID:   info.PostID,
-			AuthorID: info.AuthorID,
-			Content:  info.Content,
-		}
-	})
-
-	q := squirrel.Insert(commentsTableName).Columns(commentPostIDColumnName, commentAuthorIDColumnName, commentContentColumnName).
-		PlaceholderFormat(squirrel.Dollar)
-	for _, info := range infos {
+	q := squirrel.Insert(commentsTableName).
+		Columns(commentPostIDColumnName, commentAuthorIDColumnName, commentContentColumnName).
+		PlaceholderFormat(squirrel.Dollar).
+		Suffix("RETURNING id, created_at")
+	for _, info := range commentInfos {
 		q = q.Values(info.PostID, info.AuthorID, info.Content)
 	}
 	return q
