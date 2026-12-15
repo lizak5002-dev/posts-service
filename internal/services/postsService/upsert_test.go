@@ -24,7 +24,7 @@ type PostServiceSuite struct {
 func (s *PostServiceSuite) SetupTest() {
 	s.postStorage = mocks.NewMockPostStorage(s.T())
 	s.ctx = context.Background()
-	s.postService = NewPostService(s.ctx, s.postStorage, nil, 0, 100, 0, 2000)
+	s.postService = NewPostService(s.ctx, s.postStorage, nil, nil, 0, 100, 0, 2000)
 }
 
 func (s *PostServiceSuite) TestUpsertSuccess() {

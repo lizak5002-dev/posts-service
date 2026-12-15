@@ -18,19 +18,27 @@ type CommentProducer interface {
 	Publish(ctx context.Context, event producer.CommentCreatedEvent) error
 }
 
+type RedisStorage interface {
+	Get(ctx context.Context, key string, dest interface{}) (bool, error)
+	Set(ctx context.Context, key string, value interface{}) error
+	Delete(ctx context.Context, key string) error
+}
+
 type PostService struct {
 	postStorage     PostStorage
 	commentProducer CommentProducer
+	redisStorage    RedisStorage
 	minTitleLen     int
 	maxTitleLen     int
 	minCommentLen   int
 	maxCommentLen   int
 }
 
-func NewPostService(ctx context.Context, postStorage PostStorage, commentProducer CommentProducer, minTitleLen, maxTitleLen, minCommentLen, maxCommentLen int) *PostService {
+func NewPostService(ctx context.Context, postStorage PostStorage, commentProducer CommentProducer, redisStorage RedisStorage, minTitleLen, maxTitleLen, minCommentLen, maxCommentLen int) *PostService {
 	return &PostService{
 		postStorage:     postStorage,
 		commentProducer: commentProducer,
+		redisStorage:    redisStorage,
 		minTitleLen:     minTitleLen,
 		maxTitleLen:     maxTitleLen,
 		minCommentLen:   minCommentLen,

@@ -12,6 +12,7 @@ type Config struct {
 	Kafka                       KafkaConfig                 `yaml:"kafka"`
 	PostServiceSettings         PostServiceSettings         `yaml:"PostServiceSettings"`
 	NotificationServiceSettings NotificationServiceSettings `yaml:"NotificationServiceSettings"`
+	Redis                       RedisConfig                 `yaml:"redis"`
 }
 
 type DatabaseConfig struct {
@@ -28,6 +29,11 @@ type KafkaConfig struct {
 	Port                       int    `yaml:"port"`
 	CommentCreatedTopicName    string `yaml:"comment_created_topic_name"`
 	CommentCreatedPartitionKey string `yaml:"comment_created_partition_key"`
+}
+
+type RedisConfig struct {
+	Host string `yaml:"host"`
+	Port int    `yaml:"port"`
 }
 
 type PostServiceSettings struct {

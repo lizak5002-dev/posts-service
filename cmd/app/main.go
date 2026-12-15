@@ -14,12 +14,10 @@ func main() {
 	if err != nil {
 		panic(fmt.Sprintf("ошибка парсинга конфига, %v", err))
 	}
-
+	redisStorage := bootstrap.InitRedisStorage(cfg)
 	postsStorage := bootstrap.InitPGStorage(cfg)
 	commentProducer := bootstrap.InitCommentCreatedProducer(cfg)
-	postService := bootstrap.InitPostService(postsStorage, commentProducer, cfg)
-	// postsInfoProcessor := bootstrap.InitPostsInfoProcessor(postService)
-	// postsinfoupsertconsumer := bootstrap.InitPostInfoUpsertConsumer(cfg, postsInfoProcessor)
+	postService := bootstrap.InitPostService(postsStorage, commentProducer, redisStorage, cfg)
 	postsApi := bootstrap.InitPostServiceAPI(postService)
 
 	bootstrap.AppRun(*postsApi)

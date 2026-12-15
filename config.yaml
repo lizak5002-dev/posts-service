@@ -20,4 +20,8 @@ PostServiceSettings:
 
 NotificationServiceSettings:
   httpAddr: "localhost:8082"   
-  maxMessageLen: 500       
+  maxMessageLen: 500   
+
+redis:
+  host: "localhost"
+  port: 6380    
